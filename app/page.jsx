@@ -2,7 +2,6 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertTriangle,
   ArrowDown,
   ArrowUp,
   ArrowUpRight,
@@ -12,10 +11,8 @@ import {
   Droplets,
   ExternalLink,
   Info,
-  LifeBuoy,
   MapPinned,
   Minus,
-  PhoneCall,
   Radio,
   RefreshCw,
   Route,
@@ -36,7 +33,6 @@ const MapComponent = dynamic(() => import('./components/MapComponent'), {
   ssr: false,
   loading: () => <div className="map-canvas empty-state">กำลังเปิดแผนที่…</div>,
 });
-const CommunityReports = dynamic(() => import('./components/CommunityReports'));
 const LiveCameraPlayer = dynamic(() => import('./components/LiveCameraPlayer'));
 const WeatherMap = dynamic(() => import('./components/WeatherMap'));
 
@@ -173,7 +169,6 @@ const sections = [
   ['infrastructure', 'ประตูระบายน้ำ', SlidersHorizontal],
   ['roads', 'น้ำท่วมถนน', Route],
   ['cameras', 'กล้อง CCTV', Camera],
-  ['help', 'แจ้งเหตุและช่วยเหลือ', LifeBuoy],
   ['sources', 'สถานะแหล่งข้อมูล', Database],
 ];
 
@@ -347,7 +342,6 @@ function layerForKey(key) {
   if (['flow', 'bkkflow'].includes(key)) return 'flows';
   if (['floodroad', 'bkkroad'].includes(key)) return 'roads';
   if (['rain', 'bkkrain'].includes(key)) return 'rains';
-  if (key === 'report') return 'reports';
   return 'watergates';
 }
 
@@ -364,21 +358,7 @@ export default function HomePage() {
   const [selectedCamera, setSelectedCamera] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
   const [checkedAt, setCheckedAt] = useState(null);
-  const [reports, setReports] = useState([]);
-  const [reportsError, setReportsError] = useState('');
   const [focusPoint, setFocusPoint] = useState(null);
-
-  const loadReports = useCallback(async () => {
-    try {
-      const response = await fetch('/api/reports', { cache: 'no-store' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const payload = await response.json();
-      setReports(Array.isArray(payload.data) ? payload.data : []);
-      setReportsError('');
-    } catch {
-      setReportsError('ระบบรายงานประชาชนยังเชื่อมต่อไม่ได้');
-    }
-  }, []);
 
   const fetchFeed = useCallback((feed) => {
     if (pendingFeeds.current.has(feed.key)) return pendingFeeds.current.get(feed.key).task;
@@ -479,13 +459,11 @@ export default function HomePage() {
   useEffect(() => {
     mounted.current = true;
     load();
-    loadReports();
     const fastFeeds = feeds.filter((feed) => ['bkkcctv', 'livecctv', 'cctv', 'news'].includes(feed.key));
     const generalFeeds = feeds.filter((feed) => !fastFeeds.includes(feed));
     const fast = setInterval(() => {
       if (!document.hidden) {
         fastFeeds.forEach(fetchFeed);
-        loadReports();
       }
     }, 60_000);
     const general = setInterval(() => {
@@ -494,7 +472,6 @@ export default function HomePage() {
     const resume = () => {
       if (!document.hidden) {
         load();
-        loadReports();
       }
     };
     document.addEventListener('visibilitychange', resume);
@@ -509,7 +486,7 @@ export default function HomePage() {
       pendingFeeds.current.clear();
       refreshTask.current = null;
     };
-  }, [fetchFeed, load, loadReports]);
+  }, [fetchFeed, load]);
 
   useEffect(() => {
     if (!selectedCamera) return;
@@ -712,26 +689,8 @@ export default function HomePage() {
     const stationMatches = searchIndex.filter(
       (item) => (provinceFilter === 'all' || item.province === provinceFilter) && item.terms.includes(needle)
     );
-    const communityMatches = reports
-      .filter(
-        (item) =>
-          (provinceFilter === 'all' || item.province === provinceFilter) &&
-          normalizedSearch(`${item.title} ${item.description} ${item.district} ${item.province}`).includes(needle)
-      )
-      .map((item) => ({
-        id: item.id,
-        key: 'report',
-        category: 'ประชาชนแจ้ง',
-        title: item.title,
-        area: `${item.district || ''} ${item.province}`.trim(),
-        timestamp: time(item.created_at),
-        priority: item.kind === 'help' ? 2 : 0,
-        age: dateAge(item.created_at),
-        point: [Number(item.lat), Number(item.lng)],
-        camera: null,
-      }));
-    return [...stationMatches, ...communityMatches].sort((a, b) => b.priority - a.priority || (a.age ?? Infinity) - (b.age ?? Infinity));
-  }, [searchIndex, reports, query, provinceFilter]);
+    return [...stationMatches].sort((a, b) => b.priority - a.priority || (a.age ?? Infinity) - (b.age ?? Infinity));
+  }, [searchIndex, query, provinceFilter]);
 
   const selectSearchResult = (result) => {
     if (result.camera) {
@@ -974,7 +933,7 @@ export default function HomePage() {
           </div>
         )}
 
-        {active !== 'sources' && active !== 'help' && (
+        {active !== 'sources' && (
           <div className="toolbar">
             <div className="toolbar-title">
               {active === 'overview' ? <h2>ค้นหาและกรองพื้นที่</h2> : <h1>{activeSectionMeta?.[1]}</h1>}
@@ -1020,7 +979,7 @@ export default function HomePage() {
           </div>
         )}
 
-        {hasActiveFilters && active !== 'sources' && active !== 'help' && (
+        {hasActiveFilters && active !== 'sources' && (
           <div className="active-filter-bar" role="status" aria-atomic="true">
             <span>กำลังกรอง:</span>
             {provinceFilter !== 'all' && <span className="filter-tag">จังหวัด: {provinceFilter}</span>}
@@ -1056,7 +1015,6 @@ export default function HomePage() {
                   focusPoint={focusPoint}
                   searchKey={`${query}|${provinceFilter}`}
                   onOpenCctv={setSelectedCamera}
-                  reports={reports}
                 />
               </section>
 
@@ -1561,46 +1519,6 @@ export default function HomePage() {
           </div>
         )}
 
-        {active === 'help' && (
-          <div className="help-grid">
-            <section className="panel help-card is-emergency">
-              <h2>
-                <PhoneCall size={17} strokeWidth={1.75} aria-hidden="true" />
-                ต้องการความช่วยเหลือขณะนี้
-              </h2>
-              <p>ติดต่อกรมป้องกันและบรรเทาสาธารณภัย (ปภ.) เพื่อแจ้งเหตุฉุกเฉินและประสานหน่วยงานในพื้นที่ตลอด 24 ชั่วโมง</p>
-              <div className="help-actions">
-                <a className="help-hotline" href="tel:1784">
-                  <PhoneCall size={16} strokeWidth={1.75} aria-hidden="true" />
-                  <span>โทร 1784</span>
-                </a>
-                <a className="btn-secondary" href="https://www.disaster.go.th/home" target="_blank" rel="noreferrer">
-                  <span>เว็บไซต์ ปภ. และประกาศทางการ</span>
-                  <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
-                </a>
-              </div>
-            </section>
-
-            <section className="panel help-card">
-              <h2>
-                <LifeBuoy size={17} strokeWidth={1.75} aria-hidden="true" />
-                จุดพักพิงและข้อมูลชุมชน
-              </h2>
-              <p>ดูรายการอัปเดตและจุดช่วยเหลือจากเครือข่ายภาคประชาชน โปรดตรวจเวลารายงานและยืนยันกับพื้นที่ก่อนเดินทาง</p>
-              <div className="help-actions">
-                <a className="btn-secondary" href="https://flood69.peoplesparty.or.th/#events" target="_blank" rel="noreferrer">
-                  <span>เปิดหน้าเหตุการณ์และจุดช่วยเหลือ</span>
-                  <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
-                </a>
-              </div>
-            </section>
-
-            <div className="help-wide">
-              <CommunityReports reports={reports} provinces={provinces} error={reportsError} onCreated={loadReports} />
-            </div>
-          </div>
-        )}
-
         {active === 'sources' && (
           <section className="panel" aria-labelledby="sources-heading">
             <div className="panel-heading">
@@ -1662,7 +1580,7 @@ export default function HomePage() {
             </div>
 
             <p className="source-foot">
-              ยังไม่ครอบคลุมกล้องทุกหน่วยงาน ผังเมือง เส้นคลองทุกสาย หรือภาพดาวเทียม Google · รายงานประชาชนแยกจากข้อมูลหน่วยงานและยังไม่ผ่านการยืนยัน
+              ยังไม่ครอบคลุมกล้องทุกหน่วยงาน ผังเมือง เส้นคลองทุกสาย หรือภาพดาวเทียม Google
             </p>
 
             <div className="reference-links">

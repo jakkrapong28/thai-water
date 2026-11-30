@@ -13,7 +13,6 @@ const TYPES = [
   ['tides', 'น้ำทะเล', '#0e7490'],
   ['rains', 'ฝน', '#2563eb'],
   ['cctvs', 'กล้อง', '#475569'],
-  ['reports', 'ประชาชนแจ้ง', '#b91c1c'],
 ];
 
 const number = value => (value === null || value === undefined || value === '' ? null : Number(value));
@@ -34,7 +33,6 @@ export default function MapComponent({
   tides = [],
   rains = [],
   cctvs = [],
-  reports = [],
   focusPoint,
   searchKey = '',
   onOpenCctv,
@@ -53,7 +51,6 @@ export default function MapComponent({
     tides: true,
     rains: false,
     cctvs: false,
-    reports: true,
   });
   const [riskOnly, setRiskOnly] = useState(false);
 
@@ -66,7 +63,6 @@ export default function MapComponent({
     tides: tides.length,
     rains: rains.length,
     cctvs: cctvs.length,
-    reports: reports.length,
   };
 
   useEffect(() => {
@@ -259,24 +255,7 @@ export default function MapComponent({
         );
       }
     }
-    if (visible.reports) {
-      for (const item of reports) {
-        add(
-          'reports',
-          item.lat,
-          item.lng,
-          item.title,
-          [
-            ['ประเภท', 'ประชาชนแจ้ง · ยังไม่ยืนยัน'],
-            ['พื้นที่', `${item.district || ''} ${item.province || ''}`],
-            ['รายละเอียด', item.description],
-            ['เวลาโพสต์', item.created_at],
-          ],
-          '#b91c1c'
-        );
-      }
-    }
-  }, [rivers, canals, watergates, flows, roads, tides, rains, cctvs, reports, onOpenCctv, riskOnly, visible]);
+  }, [rivers, canals, watergates, flows, roads, tides, rains, cctvs, onOpenCctv, riskOnly, visible]);
 
   useEffect(() => {
     if (!map.current) return;
