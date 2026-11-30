@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T10:53:00+07:00",
+  "title": "Design System: เฝ้าระวังน้ำไทย (Thailand Water Watch)",
+  "extensions": {
+    "colorMeta": {
+      "hydro-cobalt": {
+        "role": "primary",
+        "displayName": "Hydrological Cobalt",
+        "canonical": "oklch(0.49 0.125 240)",
+        "tonalRamp": [
+          "oklch(0.24 0.075 240)",
+          "oklch(0.36 0.095 240)",
+          "oklch(0.43 0.115 240)",
+          "oklch(0.49 0.125 240)",
+          "oklch(0.60 0.11 238)",
+          "oklch(0.74 0.075 236)",
+          "oklch(0.88 0.042 234)",
+          "oklch(0.95 0.026 232)"
+        ]
+      },
+      "slate-ground": {
+        "role": "neutral",
+        "displayName": "Slate Ground",
+        "canonical": "oklch(0.972 0.006 240)",
+        "tonalRamp": [
+          "oklch(0.21 0.032 252)",
+          "oklch(0.37 0.030 250)",
+          "oklch(0.46 0.026 248)",
+          "oklch(0.68 0.025 240)",
+          "oklch(0.84 0.016 240)",
+          "oklch(0.91 0.012 240)",
+          "oklch(0.950 0.009 240)",
+          "oklch(0.972 0.006 240)"
+        ]
+      },
+      "status-critical": {
+        "role": "secondary",
+        "displayName": "Critical Crimson",
+        "canonical": "oklch(0.51 0.19 25)",
+        "tonalRamp": [
+          "oklch(0.28 0.12 25)",
+          "oklch(0.38 0.16 25)",
+          "oklch(0.51 0.19 25)",
+          "oklch(0.62 0.17 24)",
+          "oklch(0.74 0.12 23)",
+          "oklch(0.86 0.065 22)",
+          "oklch(0.92 0.04 22)",
+          "oklch(0.96 0.024 22)"
+        ]
+      },
+      "status-warning": {
+        "role": "secondary",
+        "displayName": "Warning Ochre",
+        "canonical": "oklch(0.51 0.14 55)",
+        "tonalRamp": [
+          "oklch(0.30 0.09 55)",
+          "oklch(0.42 0.12 55)",
+          "oklch(0.51 0.14 55)",
+          "oklch(0.64 0.14 62)",
+          "oklch(0.76 0.11 68)",
+          "oklch(0.87 0.075 70)",
+          "oklch(0.93 0.05 73)",
+          "oklch(0.965 0.030 75)"
+        ]
+      },
+      "status-ok": {
+        "role": "secondary",
+        "displayName": "Live Emerald",
+        "canonical": "oklch(0.47 0.125 158)",
+        "tonalRamp": [
+          "oklch(0.26 0.08 158)",
+          "oklch(0.37 0.11 158)",
+          "oklch(0.47 0.125 158)",
+          "oklch(0.60 0.12 158)",
+          "oklch(0.74 0.09 159)",
+          "oklch(0.85 0.055 160)",
+          "oklch(0.92 0.04 160)",
+          "oklch(0.96 0.024 160)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Primary operational view title." },
+      "title": { "displayName": "Title", "purpose": "Panel and table section headings." },
+      "body": { "displayName": "Body", "purpose": "Table cells, report descriptions, and general Thai prose." },
+      "label": { "displayName": "Label", "purpose": "Buttons, controls, tabs, and secondary metadata." },
+      "mono": { "displayName": "Tabular Telemetry", "purpose": "Station readings, coordinates, counts, and timestamps." }
+    },
+    "shadows": [
+      { "name": "sticky", "value": "0 1px 2px rgba(15, 23, 42, 0.05)", "purpose": "Sticky navigation bar." },
+      { "name": "hover", "value": "0 6px 16px rgba(15, 23, 42, 0.07)", "purpose": "Hover lift on summary tiles and camera cards." },
+      { "name": "modal", "value": "0 16px 40px rgba(15, 23, 42, 0.18)", "purpose": "Modal dialogs over dimmed backdrop." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Single easing curve across all UI states." },
+      { "name": "duration-fast", "value": "150ms", "purpose": "Buttons, chips, hover, and focus states." },
+      { "name": "duration-base", "value": "200ms", "purpose": "Modal dialogs and inline disclosures." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1080px" },
+      { "name": "mobile", "value": "720px" },
+      { "name": "compact", "value": "420px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary operational action such as data refresh or report submission.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/></svg>อัปเดตข้อมูล</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent, #0369a1); color:#ffffff; border:1px solid transparent; border-radius:8px; padding:8px 16px; font-size:13px; font-weight:500; cursor:pointer; transition:background-color 150ms cubic-bezier(0.22,1,0.36,1), transform 150ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { background:var(--accent-hover, #075985); } .ds-btn-primary:active { transform:scale(0.985); } .ds-btn-primary:focus-visible { outline:2px solid var(--accent, #0369a1); outline-offset:2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary controls such as map region presets or filter resets.",
+      "html": "<button class=\"ds-btn-secondary\">ผังคลอง กทม.</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; gap:8px; background:#ffffff; color:var(--ink-primary, #0f172a); border:1px solid var(--border-default, #c6d1de); border-radius:8px; padding:8px 16px; font-size:13px; font-weight:500; cursor:pointer; transition:background-color 150ms, border-color 150ms; } .ds-btn-secondary:hover { background:var(--bg-hover, #f5f8fc); border-color:var(--border-strong, #8ea2b8); } .ds-btn-secondary:focus-visible { outline:2px solid var(--accent, #0369a1); outline-offset:2px; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "chip-critical",
+      "description": "Color-vision-safe telemetry badge pairing icon + explicit Thai status word.",
+      "html": "<div style=\"display:flex;gap:8px;flex-wrap:wrap;\"><span class=\"ds-badge ds-badge-critical\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg>วิกฤต/ล้นตลิ่ง</span><span class=\"ds-badge ds-badge-warning\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/></svg>น้ำมาก</span></div>",
+      "css": ".ds-badge { display:inline-flex; align-items:center; gap:6px; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:500; line-height:1.5; border:1px solid transparent; } .ds-badge-critical { background:#fef2f2; color:#b91c1c; border-color:#f5c2c2; } .ds-badge-warning { background:#fef7e8; color:#9a4d08; border-color:#f2d194; }"
+    },
+    {
+      "name": "Live Provenance Rail",
+      "kind": "custom",
+      "refersTo": "button-secondary",
+      "description": "Signature masthead pill displaying live agency feed count and mono verification timestamp.",
+      "html": "<button class=\"ds-prov\"><span class=\"ds-prov-dot\"></span><span>แหล่งข้อมูล</span><span class=\"ds-prov-num\">16/18</span><span class=\"ds-prov-sep\"></span><span class=\"ds-prov-time\">ตรวจล่าสุด 10:50 น.</span></button>",
+      "css": ".ds-prov { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:8px; border:1px solid #dce3ec; background:#f5f7fa; color:#334155; font-size:13px; font-weight:500; cursor:pointer; } .ds-prov:hover { background:#eceff4; border-color:#c6d1de; } .ds-prov-dot { width:8px; height:8px; border-radius:50%; background:#0f764b; } .ds-prov-num, .ds-prov-time { font-variant-numeric:tabular-nums; } .ds-prov-sep { width:1px; height:14px; background:#c6d1de; } .ds-prov-time { color:#475569; font-size:12px; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Global station, district, province, and station-code filter input.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" placeholder=\"ค้นหาสถานี เขต จังหวัด หรือรหัส\" /></label>",
+      "css": ".ds-search { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 12px; background:#ffffff; border:1px solid #c6d1de; border-radius:8px; color:#475569; transition:border-color 150ms, box-shadow 150ms; } .ds-search:focus-within { border-color:#0369a1; box-shadow:0 0 0 3px oklch(0.49 0.125 240 / 0.22); } .ds-search input { border:0; outline:0; background:transparent; color:#0f172a; font-size:14px; min-width:220px; } .ds-search input::placeholder { color:#475569; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Civic Hydrograph",
+    "overview": "This interface behaves like a calibrated public hydrological instrument: calm, exact, and civic. Built on Minimalism & Swiss Style discipline with strict 4px spacing rhythm and nested corner radii, it pairs a cool Ink-Light neutral ramp (#F5F7FA / #FFFFFF / #ECEFF4) with one authoritative Cobalt accent (#0369A1), daylight-verified WCAG 2.2 AA contrast, and tabular telemetry figures so citizens under bright daylight and analysts auditing 18 live agency feeds share one immediate mental model.\n\nThe system explicitly rejects legacy Thai government portals (cramped sub-12px text, cluttered redundant banners, indistinguishable links), alarmist disaster dashboards (blinking sirens, screaming saturated reds, theatrical dark mode), and generic AI/SaaS dashboards (hue-gradient heroes, glassmorphism, decorative icon-filled stat cards, and side-stripe borders).",
+    "keyCharacteristics": [
+      "Daylight-verified contrast across every surface, table cell, placeholder, and badge (≥7.0:1 muted ink on white).",
+      "Color-vision-safe telemetry: every severity state pairs a Lucide icon with an explicit Thai status word.",
+      "Restrained Thai typography (IBM Plex Sans Thai 400/500/600 + IBM Plex Mono tabular figures, hard 12px floor).",
+      "Live Provenance Rail signature detail separating real sensor measurement time from API fetch time."
+    ],
+    "rules": [
+      {
+        "name": "The Ten-Percent Cobalt Rule",
+        "body": "Hydrological Cobalt marks primary actions, active navigation, and links only (≤10% of the viewport).",
+        "section": "colors"
+      },
+      {
+        "name": "The Never-Color-Alone Rule",
+        "body": "Severity is never communicated by a colored dot or hue alone; every status pairs an icon with an explicit Thai label (วิกฤต, เฝ้าระวัง, ปกติ, ข้อมูลเก่า, ออนไลน์, ขัดข้อง).",
+        "section": "colors"
+      },
+      {
+        "name": "The 12px Thai Floor Rule",
+        "body": "Never render Thai text below 12px (0.75rem), and never apply negative letter-spacing to text under 20px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Data panels and tables sit flush with 1px hairline borders and zero resting drop shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do enforce strict 4px spacing rhythm and nested radius math (12px panel -> 8px control -> 6px inner tag).",
+      "Do maintain WCAG 2.2 AA daylight contrast across all three ink roles (#0F172A, #334155, #475569) and pair every status color with an icon and explicit Thai label.",
+      "Do format all water levels, rainfall, tides, counts, and timestamps with tabular-nums and right-align numeric table columns.",
+      "Do provide skeleton loaders during initial fetches and filtered empty states with a 1-click \"ล้างตัวกรอง\" button.",
+      "Do transition only color, background-color, border-color, opacity, and transform using cubic-bezier(0.22, 1, 0.36, 1) and respect prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't recreate legacy Thai government portals: forbid sub-12px Thai text, cramped walls of links, or redundant warning banners repeated on every tab.",
+      "Don't build alarmist disaster dashboards: forbid blinking/pulsing sirens, screaming full-bleed red surfaces, or theatrical dark mode.",
+      "Don't slip into generic AI/SaaS dashboards: forbid multi-hue gradient heroes, gradient text, glassmorphism, emoji icons, uppercase wide-tracked eyebrows, or transition-all.",
+      "Don't use thick colored side-stripe borders (border-left or border-right > 1px) on cards, alerts, callouts, or reply threads.",
+      "Don't animate <img> elements on hover (zero scale, rotate, or translate on camera thumbnails or community photos)."
+    ]
+  }
+}
